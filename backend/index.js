@@ -2,6 +2,8 @@ const express = require("express");
 
 const dotenv = require("dotenv");
 const databaseConnect = require("./config/databaseConfig");
+//import the routes
+const authRoutes = require("./routes/auth.routes.js");
 
 //loading all the configurations in the process project
 dotenv.config();
@@ -9,9 +11,15 @@ dotenv.config();
 //initialize the server
 const app = express();
 
+databaseConnect();
+
+//using middleware to parse the request data into json
+app.use(express.json());
+
 const port = process.env.port;
 
-databaseConnect();
+//mouth the API routes
+app.use("/api/v1/auth", authRoutes);
 
 //activate the server
 app.listen(port, () => {

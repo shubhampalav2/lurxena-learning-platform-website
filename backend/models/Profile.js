@@ -10,9 +10,6 @@ const profileSchema = new mongoose.Schema({
     dateOfBirth: {
         type: String
     },
-    image: {
-        type: String
-    },
     about: {
         type: String,
         trim: true

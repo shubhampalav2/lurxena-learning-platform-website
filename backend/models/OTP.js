@@ -13,13 +13,14 @@ const otpSchema = new mongoose.Schema({
     createdAt: {
         type: Date,
         default: Date.now(),
-        expires: 5 * 60
+        expires: 4 * 60
     }
 });
 
 async function sendVerificationEmail(email, otp) {
     try {
-        const mailResponse = await emailSender(email, 'Verify Your Email Address – Lurxena', otp);
+        const text = `Your One-Time Password (OTP) for email verification is <b>${otp}</b>`;
+        const mailResponse = await emailSender(email, 'Verify Your Email Address – Lurxena', text);
         console.log("Email Sent Successfully");
         console.log(mailResponse);
     }
@@ -29,9 +30,8 @@ async function sendVerificationEmail(email, otp) {
     }
 }
 
-otpSchema.pre('save', function (next) {
+otpSchema.pre('save', function () {
     sendVerificationEmail(this.email, this.otp);
-    next();
 });
 
 module.exports = mongoose.model("OTP", otpSchema);
