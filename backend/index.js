@@ -5,9 +5,6 @@ const databaseConnect = require("./config/databaseConfig");
 
 const cors = require("cors");
 
-//enabling the cors
-app.use(cors());
-
 
 //import the routes
 const authRoutes = require("./routes/auth.routes.js");
@@ -19,6 +16,9 @@ dotenv.config();
 const app = express();
 
 databaseConnect();
+
+//enabling the cors
+app.use(cors());
 
 //using middleware to parse the request data into json
 app.use(express.json());
