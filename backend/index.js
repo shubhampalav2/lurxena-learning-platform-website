@@ -2,6 +2,13 @@ const express = require("express");
 
 const dotenv = require("dotenv");
 const databaseConnect = require("./config/databaseConfig");
+
+const cors = require("cors");
+
+//enabling the cors
+app.use(cors());
+
+
 //import the routes
 const authRoutes = require("./routes/auth.routes.js");
 
