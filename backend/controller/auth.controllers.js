@@ -55,10 +55,6 @@ async function sendOtpHandler(req, res) {
     }
 }
 
-//Login
-function loginHandler(req, res) {
-
-}
 
 //Signup
 async function signUpHandler(req, res) {
