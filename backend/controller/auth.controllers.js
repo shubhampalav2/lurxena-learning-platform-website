@@ -164,7 +164,8 @@ async function signUpHandler(req, res) {
         return res.status(200).json({
             success: true,
             message: "User successfully registered to the lurxena website",
-            authToken: token
+            authToken: token,
+            user
         });
     }
     catch (err) {
@@ -362,6 +363,7 @@ async function verifyOtpHandler(req, res) {
         return res.status(200).json({
             success: true,
             authToken: token,
+            user,
             message: "Successfully Logged to the Lurxena Website"
         });
     }

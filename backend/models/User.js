@@ -1,5 +1,16 @@
 const mongoose = require("mongoose");
 
+const emailSender = require("../utils/mailSender");
+
+const fs = require("fs");
+const path = require("path");
+
+const htmlPath = path.join(
+    __dirname,
+    "../templates/welcomeEmail.html"
+);
+
+
 //Create a User Schema
 const userSchema = new mongoose.Schema({
     firstName: {
@@ -48,6 +59,25 @@ const userSchema = new mongoose.Schema({
     ],
     image: {
         type: String
+    },
+    token: {
+        type: String
+    },
+    expiryTime: {
+        type: Date
+    }
+});
+
+userSchema.pre('save', function () {
+    this.wasNew = this.isNew;
+});
+
+userSchema.post('save', async function (doc) {
+    if (this.wasNew) {
+        const title = "Welcome to Lurnexa – Your Learning Journey Starts Here!";
+        let html = fs.readFileSync(htmlPath, "utf-8");
+        html = html.replace("{{firstName}}", doc.firstName);
+        const info = await emailSender(doc.email, title, html);
     }
 });
 
