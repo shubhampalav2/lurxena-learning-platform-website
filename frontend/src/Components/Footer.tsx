@@ -37,7 +37,7 @@ const Footer = () => (
       <nav className="footer-legal" aria-label="Legal">
         <a href="#privacy">Privacy Policy</a><span>|</span><a href="#cookies">Cookie Policy</a><span>|</span><a href="#terms">Terms</a>
       </nav>
-      <p>Made with <span className="footer-heart">♥</span> by Lurxena <span className="footer-copyright">© 2026 Lurxena</span></p>
+      <p>Made with <span className="footer-heart">♥</span> by Lurxena <span className="footer-copyright">© 2027 Lurxena</span></p>
     </div>
   </footer>
 )

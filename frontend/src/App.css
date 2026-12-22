@@ -143,6 +143,14 @@
     padding: 30px 0 65px
 }
 
+.auth-layout--verify {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 32px 20px
+}
+
 .auth-panel {
     display: flex;
     justify-content: center
@@ -514,6 +522,13 @@
         min-height: auto
     }
 
+    .auth-layout--verify {
+        align-items: center;
+        justify-content: center;
+        min-height: 0;
+        padding: 28px 20px
+    }
+
     .visual-panel {
         width: 100%;
         height: 280px;
@@ -612,6 +627,17 @@
     align-items: start;
 }
 
+.signup-layout--verify {
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+    margin: 0;
+    padding: 32px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .signup-panel { padding-top: 14px; }
 .signup-copy { width: 100%; max-width: 500px; }
 .signup-copy h1 {
@@ -666,6 +692,7 @@
 
 @media (max-width: 650px) {
     .signup-layout { width: min(460px, calc(100% - 40px)); padding: 24px 0 36px; display: flex; flex-direction: column; gap: 25px; }
+    .signup-layout--verify { width: 100%; min-height: 0; padding: 28px 20px; flex-direction: row; gap: 0; }
     .signup-visual { order: -1; width: 100%; max-height: 250px; }
     .signup-panel { width: 100%; padding-top: 0; }
     .signup-copy h1 { max-width: 100%; font-size: 25px; }
