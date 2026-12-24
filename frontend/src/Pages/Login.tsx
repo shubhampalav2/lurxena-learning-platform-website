@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import VerifyEmail from "../Components/VerifyEmail/VerifyEmail";
+import { loginAPI } from "../Services/AuthService";
 function Auth() {
 
     type Role = 'Student' | 'Instructor' | 'Admin'
@@ -13,9 +14,19 @@ function Auth() {
     const [showEmailVerify, setShowEmailVerify] = useState<boolean>(false);
 
 
-    function submitForm(event: React.FormEvent<HTMLFormElement>) {
+    async function submitForm(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        setShowEmailVerify(true);
+        try {
+            const res = await loginAPI({
+                email: "palavshubham09@gmail.com",
+                password: "Shivam@123"
+            });
+            console.log("Response is ", res);
+            setShowEmailVerify(true);
+        }
+        catch (err) {
+            console.log("Error is ", err);
+        }
     }
 
     return (
