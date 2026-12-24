@@ -33,7 +33,10 @@ app.use(cors({
             const error = new ApiError(403, "Not allowed by CORS");
             callback(error);
         }
-    }
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
 //using middleware to parse the request data into json
