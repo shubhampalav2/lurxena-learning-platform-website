@@ -19,7 +19,7 @@ const app = express();
 databaseConnect();
 
 const allowedOrigins = [
-    "https://lurxena-learning-platform-website.vercel.app/"
+    "https://lurxena-learning-platform-website.vercel.app"
 ]
 
 //enabling the cors
