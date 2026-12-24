@@ -6,6 +6,7 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const dotenv = require("dotenv");
 const Profile = require("../models/Profile");
+const ApiError = require("../utils/ApiError");
 
 dotenv.config();
 
@@ -223,42 +224,39 @@ async function resendOtpHandler(req, res) {
     }
 }
 
-async function loginHandler(req, res) {
+async function loginHandler(req, res, next) {
     try {
-        const { email, password } = req.body;
+        const { email, password, role } = req.body;
+
+        //validate the role
+        if (!role) {
+            next(new ApiError(422, "User Role is Required"));
+        }
 
         //validate the email and password
         if (!email || !password) {
-            return res.status(422).json({
-                success: false,
-                message: "Email and Password are mandatory fields."
-            });
+            next(new ApiError(422, "Email and Password are mandatory fields."));
         }
 
         if (!isValidEmail(email)) {
-            return res.status(422).json({
-                success: false,
-                message: "Please enter valid email"
-            });
+            next(new ApiError(422, "Please enter valid email"));
         }
 
         if (!isValidPassword(password)) {
-            return res.status(422).json({
-                success: false,
-                message: "Please enter valid password of at least 8 length which contains at least one uppercase,one lowercase and special charaters"
-            })
+            next(new ApiError(422, "Please enter valid password of at least 8 length which contains at least one uppercase,one lowercase and special charaters"));
         }
 
         //search in database whether user exists in database or not
         const user = await User.findOne({ email });
 
-        console.log("User is ", user);
 
         if (!user) {
-            return res.status(401).json({
-                success: false,
-                message: "Invalid credentials Please try again"
-            });
+            next(new ApiError(401, "No account found for the given email please check your email and try again"));
+        }
+
+        //Compare the user role with the role provided by client (frontend)
+        if (user.role.toLowerCase() !== role?.toLowerCase()) {
+            next(new ApiError(401, `Your are not authorized to access ${role} Role`));
         }
 
         const hashPassword = user.password;
@@ -267,10 +265,7 @@ async function loginHandler(req, res) {
         const samePassword = await bcrypt.compare(password, hashPassword);
 
         if (!samePassword) {
-            return res.status(401).json({
-                success: false,
-                message: "Please enter correct password"
-            });
+            next(new ApiError(401, "Invalid password please enter correct password."))
         }
 
         //if password match then generate the OTP
@@ -293,11 +288,7 @@ async function loginHandler(req, res) {
 
     }
     catch (err) {
-        console.log("Error is ", err);
-        res.status(500).json({
-            success: false,
-            message: "Something Went Wrong"
-        });
+        next(new ApiError(500, "Something Went Wrong"));
     }
 }
 

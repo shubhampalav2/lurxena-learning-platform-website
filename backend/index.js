@@ -8,6 +8,7 @@ const cors = require("cors");
 
 //import the routes
 const authRoutes = require("./routes/auth.routes.js");
+const ApiError = require("./utils/ApiError.js");
 
 //loading all the configurations in the process project
 dotenv.config();
@@ -17,8 +18,23 @@ const app = express();
 
 databaseConnect();
 
+const allowedOrigins = [
+    "https://lurxena-learning-platform-website.vercel.app/"
+]
+
 //enabling the cors
-app.use(cors());
+app.use(cors({
+    origin: function (origin, callback) {
+
+        if (!origin || allowedOrigins.includes(origin)) {
+            //callback function accepts two parameters Error and allow(boolean value)
+            callback(null, true);
+        } else {
+            const error = new ApiError(403, "Not allowed by CORS");
+            callback(error);
+        }
+    }
+}));
 
 //using middleware to parse the request data into json
 app.use(express.json());
@@ -37,3 +53,11 @@ app.listen(port, () => {
 app.get('/', (req, res) => {
     res.send("Welcome to Lurxena Server");
 });
+
+//error handling middleware
+app.use((err, req, res, next) => {
+    res.status(err.status || 500).json({
+        success: false,
+        message: err.message || "Internal Server Error"
+    });
+})
