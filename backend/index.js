@@ -26,6 +26,8 @@ const allowedOrigins = [
 app.use(cors({
     origin: function (origin, callback) {
 
+        console.log("Incoming Origin:", origin);
+        console.log("Allowed Origins:", allowedOrigins);
         if (!origin || allowedOrigins.includes(origin)) {
             //callback function accepts two parameters Error and allow(boolean value)
             callback(null, true);
