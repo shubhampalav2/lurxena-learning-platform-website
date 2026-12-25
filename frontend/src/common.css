@@ -1,0 +1,26 @@
+.common-disabled-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    filter: grayscale(0.35);
+}
+
+.common-disabled-button:disabled:hover {
+    filter: grayscale(0.35);
+    transform: none;
+}
+
+.err-msg {
+    display: block;
+    min-height: 0;
+    font-size: 12px;
+    line-height: 14px;
+    color: #ff5b69 !important;
+}
+
+.auth-form label>span.err-msg:empty {
+    display: none;
+}
+
+.auth-form label>span.err-msg {
+    color: #ff5b69;
+}

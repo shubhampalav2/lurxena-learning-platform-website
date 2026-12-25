@@ -2,30 +2,55 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import VerifyEmail from "../Components/VerifyEmail/VerifyEmail";
 import { loginAPI } from "../Services/AuthService";
+import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import RegexStore from "../utils/Regex";
+
 function Auth() {
 
     type Role = 'Student' | 'Instructor' | 'Admin'
+
+    //Defining a zod login schema
+    const loginSchema = z.object({
+        email: z.string().min(1, "Email is required").regex(RegexStore.emailRegex, "Please enter a valid email address (e.g., example@gmail.com)."),
+        password: z.string().min(1, "Password is required").regex(RegexStore.passwordRegex, "Password must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, and one special character.")
+    })
+
+    const { register, reset, handleSubmit, formState: { errors } } = useForm({
+        mode: "onChange",
+        resolver: zodResolver(loginSchema)
+    });
 
     const navigate = useNavigate();
     const [role, setRole] = useState<Role>('Student');
     const [showPassword, setShowPassword] = useState(false)
 
-    //created a state variable for showing email verufy screen
+    //created a state variable for showing email verify screen
     const [showEmailVerify, setShowEmailVerify] = useState<boolean>(false);
+    const [loading, setLoading] = useState<boolean>(false);
 
 
-    async function submitForm(event: React.FormEvent<HTMLFormElement>) {
-        event.preventDefault();
+    async function submitForm(data: any) {
+        setLoading(true);
+        const payload = {
+            role,
+            ...data
+        }
         try {
-            const res = await loginAPI({
-                email: "palavshubham09@gmail.com",
-                password: "Shivam@123"
-            });
-            console.log("Response is ", res);
+            const res = await loginAPI(payload);
+            toast.success(res.message ?? "OTP has been sent to your registered email address");
+            reset();
             setShowEmailVerify(true);
         }
-        catch (err) {
-            console.log("Error is ", err);
+        catch (err: any) {
+            toast.error(err?.response?.data?.message ?? "Something Went Wrong", {
+                autoClose: 20000 //20 seconds
+            });
+        }
+        finally {
+            setLoading(false);
         }
     }
 
@@ -50,13 +75,13 @@ function Auth() {
                                     ))}
                                 </div>
 
-                                <form className="auth-form" onSubmit={submitForm}>
-                                    <label><span className="field-label">Email Address <span>*</span></span><input type="email" placeholder="Enter email address" required autoComplete="email" /></label>
-                                    <label><span className="field-label">Password <span>*</span></span><span className="password-field"><input type={showPassword ? 'text' : 'password'} placeholder="Enter Password" required minLength={8} /><button className="eye-button" type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.6" />{showPassword && <path d="m4 4 16 16" className="eye-slash" />}</svg></button></span></label>
-                                    <button className="forgot-button" type="button">Forgot password</button>
-                                    <button className="submit-button" type="submit">Sign in</button>
+                                <form className="auth-form" onSubmit={handleSubmit(submitForm)}>
+                                    <label><span className="field-label">Email Address <span>*</span></span><input type="email" placeholder="Enter email address" autoComplete="off" {...register("email")} /><span className="err-msg">{errors.email?.message ?? ''}</span></label>
+                                    <label><span className="field-label">Password <span>*</span></span><span className="password-field"><input type={showPassword ? 'text' : 'password'} placeholder="Enter Password" {...register("password")} /><button className="eye-button" type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.6" />{showPassword && <path d="m4 4 16 16" className="eye-slash" />}</svg></button></span><span className="err-msg">{errors.password?.message ?? ''}</span></label>
+                                    <button className={`forgot-button ${loading ? "common-disabled-button" : ''}`} type="button" disabled={loading}>Forgot password</button>
+                                    <button className={`submit-button ${loading ? "common-disabled-button" : ''}`} type="submit" disabled={loading}>Sign in</button>
                                 </form>
-                                <p className="mode-hint">New to Lurxena?<button onClick={() => navigate('/signup')}>Create an account</button></p>
+                                <p className="mode-hint">New to Lurxena?<button className={`${loading ? "common-disabled-button" : ''}`} onClick={() => navigate('/signup')} disabled={loading}>Create an account</button></p>
                             </div>
                         </section>
 
