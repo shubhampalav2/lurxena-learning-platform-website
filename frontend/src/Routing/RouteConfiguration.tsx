@@ -5,6 +5,8 @@ import NotFound from "../Pages/NotFound";
 import { CatalogPage, CoursePage } from "../Pages/Catalog";
 import InfoPage from "../Pages/InfoPage";
 import Profile from "../Pages/Profile/Profile";
+import ForgetPassword from "../Components/ForgetPassword/ForgetPassword";
+import ResetPassword from "../Pages/ResetPassword/ResetPassword";
 
 const RouteConfiguration = () => {
     return (
@@ -17,6 +19,8 @@ const RouteConfiguration = () => {
             <Route path="/about" element={<InfoPage title="About Lurxena" />} />
             <Route path="/contact" element={<InfoPage title="Contact us" />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/forget-password" element={<ForgetPassword />} />
+            <Route path="/reset-password/:token" element={<ResetPassword />} />
             <Route path="*" element={<NotFound />} />
         </Routes>
     )

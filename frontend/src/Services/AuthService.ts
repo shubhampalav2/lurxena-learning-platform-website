@@ -19,3 +19,11 @@ export async function sendOTP(request: any) {
 export async function signUP(request: any) {
     return await authAxios.post("/signup", request).then((res) => res.data);
 }
+
+export async function forgetPasswordLink(request: any) {
+    return await authAxios.post("/forget-password-link", request).then((res) => res.data);
+}
+
+export async function resetPasswordAPI(request: { token: string; newPassword: string; conformPassword: string }) {
+    return await authAxios.post("/reset-password", request).then((res) => res.data);
+}
