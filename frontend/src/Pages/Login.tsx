@@ -25,7 +25,9 @@ function Auth() {
 
     const navigate = useNavigate();
     const [role, setRole] = useState<Role>('Student');
-    const [showPassword, setShowPassword] = useState(false)
+    const [showPassword, setShowPassword] = useState(false);
+
+    const [formData, setFormData] = useState<any>({});
 
     //created a state variable for showing email verify screen
     const [showEmailVerify, setShowEmailVerify] = useState<boolean>(false);
@@ -38,6 +40,7 @@ function Auth() {
             role,
             ...data
         }
+        setFormData(data);
         try {
             const res = await loginAPI(payload);
             toast.success(res.message ?? "OTP has been sent to your registered email address");
@@ -46,7 +49,7 @@ function Auth() {
         }
         catch (err: any) {
             toast.error(err?.response?.data?.message ?? "Something Went Wrong", {
-                autoClose: 20000 //20 seconds
+                autoClose: 8000 //8 seconds
             });
         }
         finally {
@@ -59,7 +62,7 @@ function Auth() {
             {
                 showEmailVerify ?
                     // Email Verification Screen shown after Login Form
-                    <VerifyEmail onBack={() => setShowEmailVerify(false)} authType="login" /> :
+                    <VerifyEmail onBack={() => setShowEmailVerify(false)} authType="login" formData={formData} /> :
                     // Login Form Flow
                     <>
                         <section className="auth-panel" aria-labelledby="auth-title">

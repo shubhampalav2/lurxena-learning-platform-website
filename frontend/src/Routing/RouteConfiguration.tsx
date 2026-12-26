@@ -4,6 +4,7 @@ import Signup from "../Pages/Signup";
 import NotFound from "../Pages/NotFound";
 import { CatalogPage, CoursePage } from "../Pages/Catalog";
 import InfoPage from "../Pages/InfoPage";
+import Profile from "../Pages/Profile/Profile";
 
 const RouteConfiguration = () => {
     return (
@@ -15,6 +16,7 @@ const RouteConfiguration = () => {
             <Route path="/catalog/:courseSlug" element={<CoursePage />} />
             <Route path="/about" element={<InfoPage title="About Lurxena" />} />
             <Route path="/contact" element={<InfoPage title="Contact us" />} />
+            <Route path="/profile" element={<Profile />} />
             <Route path="*" element={<NotFound />} />
         </Routes>
     )

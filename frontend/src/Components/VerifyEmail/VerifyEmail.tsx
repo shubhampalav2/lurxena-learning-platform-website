@@ -1,14 +1,42 @@
-import { useRef, useState, type ClipboardEvent, type FormEvent } from 'react'
+import { useRef, useState, type ClipboardEvent, type FormEvent, useEffect } from 'react';
+import { resendOTP, verifyOTP } from '../../Services/AuthService';
+import { toast } from 'react-toastify';
+import { useNavigate } from 'react-router-dom';
 import './VerifyEmail.css'
 
 type VerifyEmailProps = {
     onBack: () => void,
-    authType: 'login' | 'signup'
+    authType: 'login' | 'signup',
+    formData: any
 }
 
-function VerifyEmail({ onBack, authType }: VerifyEmailProps) {
+function VerifyEmail({ onBack, authType, formData }: VerifyEmailProps) {
     const [code, setCode] = useState<string[]>(Array(6).fill(''))
     const inputRefs = useRef<Array<HTMLInputElement | null>>([])
+
+    const navigate = useNavigate();
+
+    //created a state variable for resend timer
+    const [resendTimer, setResendTimer] = useState<number>(120);
+
+    //created a state variable for loader
+    const [loader, setLoader] = useState<any>({
+        resendLoader: false,
+        verifyLoader: false
+    });
+
+    useEffect(() => {
+        if (resendTimer > 0) {
+            const interval = setInterval(() => {
+                setResendTimer((count) => count - 1);
+            }, 1000);
+
+            return () => {
+                clearInterval(interval);
+            }
+        }
+
+    }, [resendTimer]);
 
     function updateDigit(index: number, value: string) {
         const digit = value.replace(/\D/g, '').slice(-1)
@@ -28,6 +56,56 @@ function VerifyEmail({ onBack, authType }: VerifyEmailProps) {
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
+    }
+
+    /** Verify OTP API Integration */
+    async function verifyOtpHandler() {
+        setLoader((loader: any) => ({ ...loader, verifyOTP: true }));
+        const otp = code.join("");
+        const payload = {
+            otp,
+            email: formData.email
+        }
+        try {
+            const res = await verifyOTP(payload);
+            toast.success(res.message);
+            localStorage.setItem("authToken", res.authToken);
+            localStorage.setItem("userDetails", JSON.stringify(res.user));
+            navigate("/profile");
+        }
+        catch (err: any) {
+            toast.error(err?.response?.data?.message ?? "Something Went Wrong");
+        }
+        finally {
+            setLoader((loader: any) => ({ ...loader, verifyOTP: false }));
+        }
+    }
+
+    /** Signup API Integration */
+    async function signUpHandler() {
+
+    }
+
+    /**Resend OTP API Integration */
+    async function resendHandler() {
+        setResendTimer(120);
+        setLoader((loader: any) => ({ ...loader, resendOTP: true }));
+        const payload = {
+            email: formData.email
+        }
+        try {
+            const res = await resendOTP(payload);
+            toast.success(res.message);
+        }
+        catch (err: any) {
+            toast.error(err?.response?.data?.message ?? "Something Went Wrong", {
+                autoClose: 8000 //8 seconds
+            });
+        }
+        finally {
+            setLoader((loader: any) => ({ ...loader, resendOTP: false }));
+        }
+
     }
 
     return (
@@ -60,24 +138,32 @@ function VerifyEmail({ onBack, authType }: VerifyEmailProps) {
                         />
                     ))}
                 </div>
-                <button className="verify-email-submit" type="submit">{authType === "login" ? "Submit" :
+                <button className="verify-email-submit" type="submit" disabled={loader.resendOTP || loader.verifyLoader} onClick={() => {
+                    if (authType === "login") {
+                        verifyOtpHandler();
+                    }
+                    else {
+                        signUpHandler();
+                    }
+                }}>{authType === "login" ? "Submit" :
                     "Verify and Register"}</button>
             </form>
 
             <div className="verify-email-actions">
-                <button className="verify-email-back" type="button" onClick={onBack}>
+                <button className="verify-email-back" type="button" onClick={onBack} disabled={loader.resendOTP || loader.verifyLoader}>
                     <span aria-hidden="true">←</span> {authType === "login" ? "Back to login" :
                         "Back to signup"}
                 </button>
-                <button className="verify-email-resend" type="button">
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="M13.2 5.3A5.6 5.6 0 1 0 13.6 8M13.2 2.7v2.9h-2.9M8 4.7V8l2.1 1.3" />
-                    </svg>
-                    Resend it
-                </button>
+                {resendTimer > 0 ? <span className='resend-text'>You can resend the OTP in {resendTimer} seconds</span> :
+                    <button className="verify-email-resend" type="button" onClick={resendHandler} disabled={loader.resendOTP || loader.verifyLoader}>
+                        <svg viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M13.2 5.3A5.6 5.6 0 1 0 13.6 8M13.2 2.7v2.9h-2.9M8 4.7V8l2.1 1.3" />
+                        </svg>
+                        Resend it
+                    </button>}
             </div>
         </section>
     )
 }
 
-export default VerifyEmail
+export default VerifyEmail;
