@@ -30,8 +30,8 @@ async function sendVerificationEmail(email, otp) {
     }
 }
 
-otpSchema.pre('save', function () {
-    sendVerificationEmail(this.email, this.otp);
+otpSchema.pre('save', async function () {
+    await sendVerificationEmail(this.email, this.otp);
 });
 
 module.exports = mongoose.model("OTP", otpSchema);
