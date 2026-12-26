@@ -20,7 +20,7 @@ function VerifyEmail({ onBack, authType, formData }: VerifyEmailProps) {
     const [resendTimer, setResendTimer] = useState<number>(120);
 
     //created a state variable for loader
-    const [loader, setLoader] = useState<any>({
+    const [loader, setLoader] = useState({
         resendLoader: false,
         verifyLoader: false
     });
@@ -56,11 +56,15 @@ function VerifyEmail({ onBack, authType, formData }: VerifyEmailProps) {
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
+        if (loader.verifyLoader || loader.resendLoader || code.some((digit) => !digit)) return
+        if (authType === 'login') void verifyOtpHandler()
+        else void signUpHandler()
     }
 
     /** Verify OTP API Integration */
     async function verifyOtpHandler() {
-        setLoader((loader: any) => ({ ...loader, verifyOTP: true }));
+        if (loader.verifyLoader) return
+        setLoader((current) => ({ ...current, verifyLoader: true }));
         const otp = code.join("");
         const payload = {
             otp,
@@ -77,7 +81,7 @@ function VerifyEmail({ onBack, authType, formData }: VerifyEmailProps) {
             toast.error(err?.response?.data?.message ?? "Something Went Wrong");
         }
         finally {
-            setLoader((loader: any) => ({ ...loader, verifyOTP: false }));
+            setLoader((current) => ({ ...current, verifyLoader: false }));
         }
     }
 
@@ -89,7 +93,7 @@ function VerifyEmail({ onBack, authType, formData }: VerifyEmailProps) {
     /**Resend OTP API Integration */
     async function resendHandler() {
         setResendTimer(120);
-        setLoader((loader: any) => ({ ...loader, resendOTP: true }));
+        setLoader((current) => ({ ...current, resendLoader: true }));
         const payload = {
             email: formData.email
         }
@@ -103,7 +107,7 @@ function VerifyEmail({ onBack, authType, formData }: VerifyEmailProps) {
             });
         }
         finally {
-            setLoader((loader: any) => ({ ...loader, resendOTP: false }));
+            setLoader((current) => ({ ...current, resendLoader: false }));
         }
 
     }
@@ -138,24 +142,19 @@ function VerifyEmail({ onBack, authType, formData }: VerifyEmailProps) {
                         />
                     ))}
                 </div>
-                <button className="verify-email-submit" type="submit" disabled={loader.resendOTP || loader.verifyLoader} onClick={() => {
-                    if (authType === "login") {
-                        verifyOtpHandler();
-                    }
-                    else {
-                        signUpHandler();
-                    }
-                }}>{authType === "login" ? "Submit" :
-                    "Verify and Register"}</button>
+                <button className="verify-email-submit" type="submit" disabled={loader.resendLoader || loader.verifyLoader} aria-busy={loader.verifyLoader}>
+                    {loader.verifyLoader && <span className="verify-email-spinner" aria-hidden="true" />}
+                    {loader.verifyLoader ? 'Verifying…' : authType === "login" ? "Submit" : "Verify and Register"}
+                </button>
             </form>
 
             <div className="verify-email-actions">
-                <button className="verify-email-back" type="button" onClick={onBack} disabled={loader.resendOTP || loader.verifyLoader}>
+                <button className="verify-email-back" type="button" onClick={onBack} disabled={loader.resendLoader || loader.verifyLoader}>
                     <span aria-hidden="true">←</span> {authType === "login" ? "Back to login" :
                         "Back to signup"}
                 </button>
                 {resendTimer > 0 ? <span className='resend-text'>You can resend the OTP in {resendTimer} seconds</span> :
-                    <button className="verify-email-resend" type="button" onClick={resendHandler} disabled={loader.resendOTP || loader.verifyLoader}>
+                    <button className="verify-email-resend" type="button" onClick={resendHandler} disabled={loader.resendLoader || loader.verifyLoader}>
                         <svg viewBox="0 0 16 16" aria-hidden="true">
                             <path d="M13.2 5.3A5.6 5.6 0 1 0 13.6 8M13.2 2.7v2.9h-2.9M8 4.7V8l2.1 1.3" />
                         </svg>
