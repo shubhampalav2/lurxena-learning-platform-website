@@ -1,7 +1,8 @@
 import { useRef, useState, type ClipboardEvent, type FormEvent, useEffect } from 'react';
-import { resendOTP, verifyOTP } from '../../Services/AuthService';
+import { resendOTP, signUP, verifyOTP } from '../../Services/AuthService';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
+import ButtonLoader from '../ButtonLoader/ButtonLoader';
 import './VerifyEmail.css'
 
 type VerifyEmailProps = {
@@ -57,8 +58,8 @@ function VerifyEmail({ onBack, authType, formData }: VerifyEmailProps) {
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
         if (loader.verifyLoader || loader.resendLoader || code.some((digit) => !digit)) return
-        if (authType === 'login') void verifyOtpHandler()
-        else void signUpHandler()
+        if (authType === 'login') verifyOtpHandler()
+        else signUpHandler()
     }
 
     /** Verify OTP API Integration */
@@ -87,6 +88,26 @@ function VerifyEmail({ onBack, authType, formData }: VerifyEmailProps) {
 
     /** Signup API Integration */
     async function signUpHandler() {
+        setLoader((current) => ({ ...current, verifyLoader: true }));
+        const otp = code.join("");
+        const payload = {
+            ...formData,
+            otp
+        }
+
+        try {
+            const res = await signUP(payload);
+            toast.success(res.message);
+            localStorage.setItem("authToken", res.authToken);
+            localStorage.setItem("userDetails", JSON.stringify(res.user));
+            navigate("/profile");
+        }
+        catch (err: any) {
+            toast.error(err?.response?.data?.message ?? "Something Went Wrong");
+        }
+        finally {
+            setLoader((current) => ({ ...current, verifyLoader: false }));
+        }
 
     }
 
@@ -100,6 +121,7 @@ function VerifyEmail({ onBack, authType, formData }: VerifyEmailProps) {
         try {
             const res = await resendOTP(payload);
             toast.success(res.message);
+            setCode(Array(6).fill(""));
         }
         catch (err: any) {
             toast.error(err?.response?.data?.message ?? "Something Went Wrong", {
@@ -142,9 +164,8 @@ function VerifyEmail({ onBack, authType, formData }: VerifyEmailProps) {
                         />
                     ))}
                 </div>
-                <button className="verify-email-submit" type="submit" disabled={loader.resendLoader || loader.verifyLoader} aria-busy={loader.verifyLoader}>
-                    {loader.verifyLoader && <span className="verify-email-spinner" aria-hidden="true" />}
-                    {loader.verifyLoader ? 'Verifying…' : authType === "login" ? "Submit" : "Verify and Register"}
+                <button className={`verify-email-submit ${loader.resendLoader || loader.verifyLoader ? "common-disabled-button" : ""}`} type="submit" disabled={loader.resendLoader || loader.verifyLoader} aria-busy={loader.verifyLoader}>
+                    {loader.verifyLoader ? <ButtonLoader label="Verifying OTP" size="small" /> : authType === "login" ? "Submit" : "Verify and Register"}
                 </button>
             </form>
 

@@ -11,3 +11,11 @@ export async function verifyOTP(request: any) {
 export async function resendOTP(request: any) {
     return await authAxios.post("/resend-otp", request).then((res) => res.data);
 }
+
+export async function sendOTP(request: any) {
+    return await authAxios.post("/send-otp", request).then((res) => res.data);
+}
+
+export async function signUP(request: any) {
+    return await authAxios.post("/signup", request).then((res) => res.data);
+}

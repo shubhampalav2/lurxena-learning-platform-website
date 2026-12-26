@@ -63,17 +63,6 @@
 .verify-email-submit:hover:not(:disabled) { background: #ffe04a; }
 .verify-email-submit:disabled { cursor: wait; opacity: .78; }
 
-.verify-email-spinner {
-    width: 17px;
-    height: 17px;
-    border: 2px solid currentColor;
-    border-right-color: transparent;
-    border-radius: 50%;
-    animation: verify-email-spin .7s linear infinite;
-}
-
-@keyframes verify-email-spin { to { transform: rotate(360deg); } }
-
 .verify-email-actions {
     display: flex;
     align-items: center;
@@ -132,6 +121,3 @@
     .resend-text { white-space: normal; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .verify-email-spinner { animation-duration: 1.5s; }
-}
