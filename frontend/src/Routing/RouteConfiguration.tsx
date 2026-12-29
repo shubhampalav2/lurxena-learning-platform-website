@@ -7,18 +7,20 @@ import InfoPage from "../Pages/InfoPage";
 import Profile from "../Pages/Profile/Profile";
 import ForgetPassword from "../Components/ForgetPassword/ForgetPassword";
 import ResetPassword from "../Pages/ResetPassword/ResetPassword";
+import Home from "../Pages/Home/Home";
+import RestrictRouting from "./RestrictRouting";
 
 const RouteConfiguration = () => {
     return (
         <Routes>
-            <Route path="/" element={<h1>Home Page</h1>} />
+            <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/catalog" element={<CatalogPage />} />
             <Route path="/catalog/:courseSlug" element={<CoursePage />} />
             <Route path="/about" element={<InfoPage title="About Lurxena" />} />
             <Route path="/contact" element={<InfoPage title="Contact us" />} />
-            <Route path="/profile" element={<Profile />} />
+            <Route path="/profile" element={<RestrictRouting><Profile /></RestrictRouting>} />
             <Route path="/forget-password" element={<ForgetPassword />} />
             <Route path="/reset-password/:token" element={<ResetPassword />} />
             <Route path="*" element={<NotFound />} />

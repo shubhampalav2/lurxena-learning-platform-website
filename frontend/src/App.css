@@ -81,6 +81,86 @@
     gap: 13px
 }
 
+.profile-menu {
+    position: relative;
+}
+
+.profile-trigger {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 3px 5px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #b7bac6;
+    cursor: pointer;
+}
+
+.profile-trigger:hover,
+.profile-trigger:focus-visible {
+    color: #f1f2ff;
+    outline: 2px solid #47c8e8;
+    outline-offset: 2px;
+}
+
+.profile-avatar {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #d93448;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profile-chevron {
+    font-size: 13px;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 20;
+    min-width: 152px;
+    padding: 5px;
+    border: 1px solid #303948;
+    border-radius: 8px;
+    background: #202a3b;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .35);
+}
+
+.profile-dropdown a,
+.profile-dropdown button {
+    width: 100%;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #d5d8e1;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.profile-dropdown a:hover,
+.profile-dropdown button:hover,
+.profile-dropdown a:focus-visible,
+.profile-dropdown button:focus-visible {
+    background: #303b4e;
+    color: #fff;
+    outline: none;
+}
+
 .icon-button,
 .nav-login,
 .nav-signup {

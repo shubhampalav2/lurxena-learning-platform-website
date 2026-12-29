@@ -1,17 +1,49 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { courses } from '../data/courses'
+import useAuth from '../hooks/useAuth'
 
 const Header = () => {
     const navigate = useNavigate()
     const { pathname } = useLocation()
     const [menuOpen, setMenuOpen] = useState(false)
     const [catalogOpen, setCatalogOpen] = useState(false)
+    const { logged: isLoggedIn, user } = useAuth();
+    const [profileOpen, setProfileOpen] = useState(false)
+    const profileMenuRef = useRef<HTMLDivElement>(null)
+    const logged = isLoggedIn
+
+    useEffect(() => {
+        if (!profileOpen) return
+
+        const closeOnOutsideClick = (event: PointerEvent) => {
+            if (event.target instanceof Node && !profileMenuRef.current?.contains(event.target)) {
+                setProfileOpen(false)
+            }
+        }
+        const closeOnEscape = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setProfileOpen(false)
+        }
+
+        document.addEventListener('pointerdown', closeOnOutsideClick)
+        document.addEventListener('keydown', closeOnEscape)
+        return () => {
+            document.removeEventListener('pointerdown', closeOnOutsideClick)
+            document.removeEventListener('keydown', closeOnEscape)
+        }
+    }, [profileOpen])
+
     const closeMenu = () => {
         setMenuOpen(false)
         setCatalogOpen(false)
     }
     const catalogActive = pathname.startsWith('/catalog')
+    const logout = () => {
+        localStorage.clear()
+        setProfileOpen(false)
+        closeMenu()
+        navigate('/', { replace: true })
+    }
 
     return (
         <header className="topbar">
@@ -35,10 +67,18 @@ const Header = () => {
                 <NavLink to="/contact" className={({ isActive }) => isActive ? 'active' : ''} onClick={closeMenu}>Contact us</NavLink>
             </nav>
             <div className="nav-actions">
-                <button className="icon-button search-button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5" /><path d="m16 16 4.2 4.2" /></svg></button>
-                <button className="icon-button cart-button" aria-label="Shopping cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.5L21 8H6" /><circle cx="9.5" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></svg></button>
-                <button className="nav-login" onClick={() => { closeMenu(); navigate('/login') }}>Login</button>
-                <button className="nav-signup" onClick={() => { closeMenu(); navigate('/signup') }}>Sign up</button>
+                {logged && <button className="icon-button cart-button" aria-label="Shopping cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.5L21 8H6" /><circle cx="9.5" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></svg></button>}
+                {logged && <div className="profile-menu" ref={profileMenuRef}>
+                    <button type="button" className="profile-trigger" aria-label="Open profile menu" aria-expanded={profileOpen} aria-controls="profile-dropdown" onClick={() => setProfileOpen(!profileOpen)}>
+                        <img className="profile-avatar" src={user.image} alt="profile image" /><span className="profile-chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    {profileOpen && <div className="profile-dropdown" id="profile-dropdown">
+                        <NavLink to="/profile" onClick={() => { setProfileOpen(false); closeMenu() }}>Settings</NavLink>
+                        <button type="button" onClick={logout}>Logout</button>
+                    </div>}
+                </div>}
+                {!logged && <button className="nav-login" onClick={() => { closeMenu(); navigate('/login') }}>Login</button>}
+                {!logged && <button className="nav-signup" onClick={() => { closeMenu(); navigate('/signup') }}>Sign up</button>}
                 <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => { setMenuOpen(!menuOpen); setCatalogOpen(false) }}>
                     <span /><span /><span />
                 </button>
