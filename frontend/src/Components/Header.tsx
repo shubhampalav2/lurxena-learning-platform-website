@@ -73,7 +73,7 @@ const Header = () => {
                         <img className="profile-avatar" src={user.image} alt="profile image" /><span className="profile-chevron" aria-hidden="true">⌄</span>
                     </button>
                     {profileOpen && <div className="profile-dropdown" id="profile-dropdown">
-                        <NavLink to="/profile" onClick={() => { setProfileOpen(false); closeMenu() }}>Settings</NavLink>
+                        <NavLink to="/profile" onClick={() => { setProfileOpen(false); closeMenu() }}>Profile</NavLink>
                         <button type="button" onClick={logout}>Logout</button>
                     </div>}
                 </div>}

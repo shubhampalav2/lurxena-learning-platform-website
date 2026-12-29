@@ -1,0 +1,97 @@
+.profile-sidebar {
+    min-width: 0;
+    position: sticky;
+    top: 72px;
+    align-self: start;
+    height: calc(100vh - 72px);
+    overflow-y: auto;
+    padding: 24px 12px;
+    background: #161d2d;
+    border-right: 1px solid rgba(255, 255, 255, .05);
+}
+
+.profile-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profile-sidebar-link {
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #b5bed0;
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.profile-sidebar-link > span {
+    width: 22px;
+    color: #b5bed0;
+    text-align: center;
+    font-size: 16px;
+}
+
+.profile-sidebar-link:hover,
+.profile-sidebar-link:focus-visible {
+    background: #202a3b;
+    color: #f1f2ff;
+    outline: none;
+}
+
+.profile-sidebar-link.is-active {
+    background: rgba(255, 214, 10, .12);
+    color: #ffd60a;
+}
+
+.profile-sidebar-link.is-active > span {
+    color: #ffd60a;
+}
+
+.profile-sidebar-divider {
+    height: 1px;
+    margin: 18px 5px;
+    background: #303948;
+}
+
+@media (max-width: 700px) {
+    .profile-sidebar {
+        position: static;
+        height: auto;
+        overflow: visible;
+        padding: 9px 12px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .05);
+    }
+
+    .profile-sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 5px;
+        scrollbar-width: thin;
+    }
+
+    .profile-sidebar-link {
+        min-height: 40px;
+        flex: 0 0 auto;
+        padding: 0 10px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .profile-sidebar-divider {
+        width: 1px;
+        height: 25px;
+        flex: 0 0 1px;
+        align-self: center;
+        margin: 0 3px;
+    }
+}
