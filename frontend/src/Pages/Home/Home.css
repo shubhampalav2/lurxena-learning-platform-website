@@ -1,0 +1,977 @@
+@import "slick-carousel/slick/slick.css";
+@import "slick-carousel/slick/slick-theme.css";
+
+.home-page {
+    width: 100%;
+    overflow: hidden;
+    background: #020b19;
+    color: #f1f3fa;
+}
+
+.home-container {
+    width: min(100% - 48px, 1120px);
+    margin-inline: auto;
+}
+
+.home-dark-section {
+    background: #020b19;
+}
+
+.home-hero {
+    padding: 46px 0 56px;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.instructor-pill {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 17px;
+    border: 1px solid #293142;
+    border-radius: 999px;
+    background: #171f2d;
+    color: #b8bfce;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.instructor-pill span {
+    color: #fff;
+}
+
+.hero-content h1 {
+    margin: 34px 0 12px;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.2;
+    letter-spacing: -.8px;
+}
+
+.hero-content h1 span,
+.learning-copy h2 span,
+.learning-next-copy h2 span,
+.section-heading h2 span,
+.skills-intro h2 span,
+.instructor-copy h2 span {
+    color: #16d7e7;
+}
+
+.hero-description {
+    max-width: 760px;
+    margin: 0 auto;
+    color: #9ca6b7;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.home-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.home-button {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .18s ease, background .18s ease;
+}
+
+.home-button:hover {
+    transform: translateY(-2px);
+}
+
+.home-button-primary {
+    background: #ffd400;
+    color: #08101d;
+}
+
+.home-button-primary:hover {
+    background: #ffe04a;
+}
+
+.home-button-secondary {
+    border-color: #394252;
+    background: #171f2d;
+    color: #edf0f7;
+}
+
+.hero-video-frame {
+    position: relative;
+    width: min(100%, 920px);
+    margin-top: 48px;
+    padding: 0 13px 13px 0;
+}
+
+.hero-video-frame::after {
+    position: absolute;
+    z-index: 0;
+    inset: 14px 0 0 14px;
+    border: 13px solid #f3f4f5;
+    content: "";
+}
+
+.hero-video {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    background: #121a28;
+    object-fit: cover;
+}
+
+.learning-section {
+    padding: 42px 0 62px;
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 54px 68px;
+}
+
+.learning-copy h2,
+.learning-next-copy h2,
+.instructor-copy h2 {
+    margin: 0 0 14px;
+    font-size: clamp(23px, 3vw, 32px);
+    line-height: 1.28;
+    letter-spacing: -.5px;
+}
+
+.learning-copy p,
+.learning-next-copy p,
+.instructor-copy p {
+    max-width: 440px;
+    margin: 0;
+    color: #9ca6b7;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.learning-copy .home-actions,
+.learning-next-copy .home-actions {
+    margin-top: 28px;
+}
+
+.code-art {
+    width: 100%;
+    max-width: 450px;
+    justify-self: center;
+    object-fit: contain;
+}
+
+.code-art-cool {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.learning-next-copy {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.courses-section {
+    position: relative;
+    padding: 58px 0 65px;
+    color: #eaf0fb;
+    background-color: #f8f9fb;
+    background-image: linear-gradient(45deg, rgba(16, 29, 49, .035) 25%, transparent 25%), linear-gradient(-45deg, rgba(16, 29, 49, .035) 25%, transparent 25%);
+    background-size: 18px 18px;
+}
+
+.courses-inner {
+    position: relative;
+}
+
+.section-heading {
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin: 0 0 9px;
+    color: #172033;
+    font-size: clamp(24px, 3.4vw, 34px);
+    letter-spacing: -.5px;
+}
+
+.section-heading p {
+    margin: 0;
+    color: #778196;
+    font-size: 13px;
+}
+
+.course-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.home-course-card {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    padding: 23px 20px 0;
+    border: 1px solid rgba(255, 255, 255, .04);
+    background: #171f2d;
+    box-shadow: 0 13px 30px rgba(10, 20, 38, .08);
+    color: #e9edf5;
+}
+
+.home-course-card.is-featured {
+    background: #fff;
+    color: #192238;
+    box-shadow: 8px 8px 0 #ffd400, 0 13px 30px rgba(10, 20, 38, .08);
+}
+
+.home-course-card h3 {
+    margin: 0 0 15px;
+    font-size: 16px;
+}
+
+.home-course-card>p {
+    margin: 0 0 20px;
+    color: #8993a5;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.home-course-card.is-featured>p {
+    color: #657084;
+}
+
+.course-card-meta {
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: auto -20px 0;
+    padding: 0 15px;
+    border-top: 1px dashed #394253;
+    color: #aab3c3;
+    font-size: 11px;
+}
+
+.is-featured .course-card-meta {
+    border-color: #e7eaf0;
+    color: #178cb1;
+}
+
+.course-card-meta b {
+    font-size: 13px;
+}
+
+.courses-actions {
+    justify-content: center;
+    margin-top: 36px;
+}
+
+.skills-demand-section,
+.language-section {
+    color: #111a2b;
+    background: #f8f9fb;
+}
+
+.skills-demand-section {
+    padding: 70px 0 58px;
+}
+
+.skills-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 40px;
+}
+
+.skills-intro h2 {
+    max-width: 490px;
+    margin: 0;
+    font-size: clamp(25px, 3.3vw, 36px);
+    line-height: 1.25;
+    letter-spacing: -.5px;
+}
+
+.skills-intro h2 span {
+    color: #248fff;
+}
+
+.skills-intro>div>p {
+    max-width: 470px;
+    margin: 0;
+    color: #465164;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.skills-intro .home-button {
+    margin-top: 20px;
+}
+
+.skills-showcase {
+    display: grid;
+    grid-template-columns: minmax(210px, .7fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 48px;
+    margin-top: 46px;
+}
+
+.skills-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skills-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.benefit-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(27, 41, 65, .08);
+    color: #0ca7c0;
+    font-size: 18px;
+}
+
+.skills-benefits li:nth-child(2) .benefit-icon {
+    color: #f14f78;
+}
+
+.skills-benefits li:nth-child(3) .benefit-icon {
+    color: #12b994;
+}
+
+.skills-benefits li:nth-child(4) .benefit-icon {
+    color: #e2b500;
+}
+
+.skills-benefits h3 {
+    margin: 0 0 4px;
+    color: #202a3b;
+    font-size: 14px;
+}
+
+.skills-benefits p {
+    margin: 0;
+    color: #778196;
+    font-size: 11px;
+}
+
+.skills-video-wrap {
+    position: relative;
+    min-width: 0;
+    padding: 0 14px 14px 0;
+}
+
+.skills-video-wrap::before {
+    position: absolute;
+    inset: 12px 0 0 12px;
+    background: #fff;
+    content: "";
+}
+
+.skills-video-wrap video {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #dfe6e8;
+    object-fit: cover;
+}
+
+.skills-stats {
+    position: absolute;
+    right: 7%;
+    bottom: -12px;
+    width: min(74%, 410px);
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 12px 18px;
+    background: #005a42;
+    color: #fff;
+}
+
+.skills-stats>div {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.skills-stats>div+div {
+    padding-left: 22px;
+    border-left: 1px solid rgba(255, 255, 255, .22);
+}
+
+.skills-stats strong {
+    font-size: 25px;
+}
+
+.skills-stats span {
+    color: #5bd1ac;
+    font-size: 9px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.language-section {
+    padding: 92px 0 70px;
+}
+
+.language-inner {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.language-heading {
+    margin-bottom: 30px;
+}
+
+.language-heading h2 span {
+    color: #15bde1;
+}
+
+.language-art {
+    width: min(100%, 850px);
+    max-height: 390px;
+    object-fit: contain;
+}
+
+.language-inner>.home-button {
+    margin-top: 28px;
+}
+
+.instructor-section {
+    padding: 60px 0;
+}
+
+.instructor-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .75fr);
+    align-items: center;
+    gap: clamp(36px, 8vw, 100px);
+}
+
+.instructor-grid>img {
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 1.4 / 1;
+    object-fit: cover;
+    box-shadow: -13px 13px 0 #f4f5f5;
+}
+
+.instructor-copy h2 span {
+    display: block;
+}
+
+.instructor-copy .home-button {
+    margin-top: 28px;
+}
+
+.reviews-section {
+    padding: 46px 0 65px;
+    border-top: 1px solid #182335;
+}
+
+.reviews-section h2 {
+    margin: 0 0 30px;
+    color: #e8ebf3;
+    font-size: clamp(22px, 3vw, 30px);
+    text-align: center;
+}
+
+.reviews-slider {
+    padding: 0 24px 35px;
+}
+
+.review-slide {
+    padding: 0 9px;
+}
+
+.review-card {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    padding: 17px 15px;
+    background: #171f2d;
+    color: #e8ebf3;
+}
+
+.review-person {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.review-avatar {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #18bfd3, #5556a9);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.review-person h3 {
+    margin: 0 0 3px;
+    font-size: 12px;
+}
+
+.review-person p {
+    margin: 0;
+    color: #778196;
+    font-size: 9px;
+}
+
+.review-copy {
+    margin: 13px 0;
+    color: #9ca6b7;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.review-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    color: #ffd400;
+    font-size: 12px;
+}
+
+.review-rating>span:first-child {
+    color: #c6ccd8;
+    font-size: 10px;
+}
+
+.review-stars {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 75px;
+    width: 75px;
+    height: 15px;
+    line-height: 15px;
+}
+
+.review-stars>div {
+    width: 75px !important;
+    height: 15px;
+}
+
+.review-stars>div>span {
+    display: block;
+    line-height: 15px !important;
+}
+
+.reviews-slider .slick-prev,
+.reviews-slider .slick-next {
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+}
+
+.reviews-slider .slick-prev {
+    left: -3px;
+}
+
+.reviews-slider .slick-next {
+    right: -3px;
+}
+
+.reviews-slider .slick-prev::before,
+.reviews-slider .slick-next::before {
+    color: #d9deea;
+    font-size: 22px;
+}
+
+.reviews-slider .slick-dots {
+    bottom: 0;
+}
+
+.reviews-slider .slick-dots li button::before {
+    color: #8893a6;
+    opacity: .65;
+}
+
+.reviews-slider .slick-dots li.slick-active button::before {
+    color: #ffd400;
+    opacity: 1;
+}
+
+@media (max-width: 800px) {
+    .home-container {
+        width: min(100% - 36px, 640px);
+    }
+
+    .home-hero {
+        padding-top: 30px;
+    }
+
+    .hero-content h1 {
+        max-width: 540px;
+        margin-top: 28px;
+        font-size: clamp(26px, 6vw, 36px);
+    }
+
+    .hero-description {
+        max-width: 550px;
+        font-size: 13px;
+    }
+
+    .hero-video-frame {
+        margin-top: 34px;
+    }
+
+    .learning-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    .learning-copy {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .code-art-warm {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .learning-next-copy {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .code-art-cool {
+        grid-column: 1;
+        grid-row: 4;
+    }
+
+    .code-art {
+        width: min(100%, 520px);
+    }
+
+    .course-card-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        max-width: 540px;
+        margin-inline: auto;
+    }
+
+    .home-course-card {
+        min-height: 215px;
+    }
+
+    .skills-intro {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .skills-showcase {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        margin-top: 30px;
+    }
+
+    .skills-benefits {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 12px;
+    }
+
+    .skills-benefits li {
+        align-items: flex-start;
+    }
+
+    .skills-benefits p {
+        line-height: 1.45;
+    }
+
+    .instructor-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 34px;
+    }
+
+    .instructor-grid>img {
+        width: min(100%, 560px);
+        justify-self: center;
+    }
+
+    .instructor-copy {
+        max-width: 540px;
+    }
+}
+
+@media (max-width: 540px) {
+    .home-container {
+        width: calc(100% - 30px);
+    }
+
+    .home-hero {
+        padding: 24px 0 37px;
+    }
+
+    .instructor-pill {
+        min-height: 30px;
+        padding-inline: 13px;
+        font-size: 10px;
+    }
+
+    .hero-content h1 {
+        margin: 24px 0 10px;
+        font-size: 27px;
+        text-align: left;
+        align-self: stretch;
+    }
+
+    .hero-description {
+        font-size: 12px;
+        line-height: 1.55;
+        text-align: left;
+    }
+
+    .hero-content .home-actions {
+        align-self: stretch;
+    }
+
+    .home-actions {
+        gap: 9px;
+        margin-top: 20px;
+    }
+
+    .home-button {
+        min-height: 39px;
+        padding-inline: 12px;
+        font-size: 11px;
+    }
+
+    .hero-video-frame {
+        width: 100%;
+        margin-top: 28px;
+        padding: 0 7px 7px 0;
+    }
+
+    .hero-video-frame::after {
+        inset: 7px 0 0 7px;
+        border-width: 7px;
+    }
+
+    .learning-section {
+        padding: 20px 0 46px;
+    }
+
+    .learning-grid {
+        gap: 22px;
+    }
+
+    .learning-copy h2,
+    .learning-next-copy h2,
+    .instructor-copy h2 {
+        margin-bottom: 11px;
+        font-size: 25px;
+    }
+
+    .learning-copy p,
+    .learning-next-copy p,
+    .instructor-copy p {
+        font-size: 12px;
+    }
+
+    .learning-copy .home-actions,
+    .learning-next-copy .home-actions {
+        margin-top: 22px;
+    }
+
+    .code-art {
+        width: calc(100% + 8px);
+        max-width: none;
+        margin-left: -4px;
+    }
+
+    .courses-section {
+        padding: 43px 0 45px;
+    }
+
+    .section-heading {
+        margin-bottom: 25px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .section-heading p {
+        font-size: 11px;
+    }
+
+    .home-course-card {
+        min-height: 215px;
+        padding: 18px 16px 0;
+    }
+
+    .home-course-card h3 {
+        font-size: 15px;
+    }
+
+    .home-course-card>p {
+        font-size: 12px;
+    }
+
+    .course-card-meta {
+        margin-inline: -16px;
+        padding-inline: 12px;
+        font-size: 10px;
+    }
+
+    .courses-actions {
+        margin-top: 27px;
+    }
+
+    .skills-demand-section {
+        padding: 43px 0 42px;
+    }
+
+    .skills-intro h2 {
+        font-size: 27px;
+    }
+
+    .skills-intro>div>p {
+        font-size: 12px;
+    }
+
+    .skills-benefits {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .benefit-icon {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+
+    .skills-video-wrap {
+        margin: 5px 2px 20px;
+    }
+
+    .skills-stats {
+        right: 4%;
+        width: 88%;
+        min-height: 62px;
+        padding-inline: 10px;
+    }
+
+    .skills-stats>div {
+        gap: 8px;
+    }
+
+    .skills-stats>div+div {
+        padding-left: 12px;
+    }
+
+    .skills-stats strong {
+        font-size: 20px;
+    }
+
+    .skills-stats span {
+        font-size: 8px;
+    }
+
+    .language-section {
+        padding: 56px 0 48px;
+    }
+
+    .language-heading {
+        margin-bottom: 22px;
+    }
+
+    .language-heading h2 {
+        font-size: 25px;
+    }
+
+    .language-heading p {
+        font-size: 11px;
+        line-height: 1.55;
+    }
+
+    .language-art {
+        width: calc(100% + 25px);
+        max-height: none;
+        margin-inline: -12px;
+    }
+
+    .instructor-section {
+        padding: 40px 0 46px;
+    }
+
+    .instructor-grid {
+        gap: 30px;
+    }
+
+    .instructor-grid>img {
+        width: calc(100% - 10px);
+        aspect-ratio: 1.22 / 1;
+    }
+
+    .instructor-copy .home-button {
+        margin-top: 21px;
+    }
+
+    .reviews-section {
+        padding: 36px 0 46px;
+    }
+
+    .reviews-section h2 {
+        margin-bottom: 22px;
+        font-size: 22px;
+        text-align: left;
+    }
+
+    .reviews-slider {
+        padding: 0 0 30px;
+    }
+
+    .review-slide {
+        padding: 0 5px;
+    }
+
+    .review-card {
+        min-height: 174px;
+        padding: 14px 12px;
+    }
+}

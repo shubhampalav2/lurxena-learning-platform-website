@@ -1,0 +1,57 @@
+.app-error-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px;
+    background: #000814;
+    color: #f1f2ff;
+}
+
+.app-error-card {
+    width: min(100%, 520px);
+    padding: 36px;
+    border: 1px solid #263247;
+    border-radius: 14px;
+    background: #111a2a;
+}
+
+.app-error-eyebrow {
+    margin: 0 0 12px;
+    color: #9ca6b7;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.app-error-card h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 5vw, 36px);
+}
+
+.app-error-card p:not(.app-error-eyebrow) {
+    color: #b4bdcd;
+    line-height: 1.6;
+}
+
+.app-error-details {
+    margin-top: 20px;
+    color: #b4bdcd;
+    font-size: 13px;
+}
+
+.app-error-details pre {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.app-error-retry {
+    margin-top: 20px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: #ffd400;
+    color: #111827;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}

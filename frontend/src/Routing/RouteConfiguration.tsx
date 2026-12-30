@@ -11,6 +11,7 @@ import Home from "../Pages/Home/Home";
 import RestrictRouting from "./RestrictRouting";
 import ProfileSidebar from "../Components/ProfileSidebar/ProfileSidebar";
 import useAuth from "../hooks/useAuth";
+import { ErrorRoutePage } from "../Components/ErrorBoundary/ErrorBoundary";
 
 const RouteConfiguration = () => {
     const { logged } = useAuth();
@@ -29,6 +30,7 @@ const RouteConfiguration = () => {
                     <Route path="/profile" element={<RestrictRouting><Profile /></RestrictRouting>} />
                     <Route path="/forget-password" element={<ForgetPassword />} />
                     <Route path="/reset-password/:token" element={<ResetPassword />} />
+                    <Route path="/error" element={<ErrorRoutePage />} />
                     <Route path="*" element={<NotFound />} />
                 </Routes>
             </div>

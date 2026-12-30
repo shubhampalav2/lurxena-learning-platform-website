@@ -3,6 +3,8 @@ import './App.css'
 import RouteConfiguration from './Routing/RouteConfiguration'
 import Header from './Components/Header'
 import Footer from './Components/Footer'
+import ErrorBoundary from './Components/ErrorBoundary/ErrorBoundary'
+import { ToastContainer } from 'react-toastify'
 
 function AppFrame() {
 
@@ -17,7 +19,7 @@ function AppFrame() {
 }
 
 function App() {
-  return <Router><AppFrame /></Router>
+  return <Router><ErrorBoundary><AppFrame /><ToastContainer /></ErrorBoundary></Router>
 }
 
 export default App
