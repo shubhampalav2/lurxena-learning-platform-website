@@ -1,0 +1,8 @@
+.about-story { max-width: 1120px; margin: 0 auto; padding: 54px 28px 60px; }
+.about-story-main { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(36px, 9vw, 120px); }
+.about-story h2 { margin: 0 0 20px; color: #f52d6b; font-size: clamp(25px, 3vw, 32px); }
+.about-story p { margin: 0 0 14px; color: #9da5b3; font-size: 14px; line-height: 1.65; }
+.about-story-main img { width: 100%; max-height: 310px; object-fit: cover; }
+.about-story-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 10vw, 130px); margin-top: 92px; }
+.about-story-pillars h3 { margin: 0 0 16px; font-size: 25px; color: #ff8300; }.about-story-pillars article:nth-child(2) h3 { color: #00c9f0; }
+@media (max-width: 700px) { .about-story { padding: 40px 20px; }.about-story-main { grid-template-columns: 1fr; gap: 22px; }.about-story-main img { max-height: 260px; }.about-story-pillars { grid-template-columns: 1fr; gap: 28px; margin-top: 42px; } }

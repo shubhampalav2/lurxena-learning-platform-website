@@ -1,9 +1,9 @@
 import { Route, Routes } from "react-router-dom";
-import Login from "../Pages/Login";
-import Signup from "../Pages/Signup";
-import NotFound from "../Pages/NotFound";
+import Login from "../Pages/Login/Login";
+import Signup from "../Pages/Signup/Signup";
+import NotFound from "../Pages/NotFound/NotFound";
 import { CatalogPage, CoursePage } from "../Pages/Catalog";
-import InfoPage from "../Pages/InfoPage";
+import ContactPage from "../Pages/Contact/ContactPage";
 import Profile from "../Pages/Profile/Profile";
 import ForgetPassword from "../Components/ForgetPassword/ForgetPassword";
 import ResetPassword from "../Pages/ResetPassword/ResetPassword";
@@ -12,6 +12,7 @@ import RestrictRouting from "./RestrictRouting";
 import ProfileSidebar from "../Components/ProfileSidebar/ProfileSidebar";
 import useAuth from "../hooks/useAuth";
 import { ErrorRoutePage } from "../Components/ErrorBoundary/ErrorBoundary";
+import About from "../Pages/About/About";
 
 const RouteConfiguration = () => {
     const { logged } = useAuth();
@@ -25,8 +26,8 @@ const RouteConfiguration = () => {
                     <Route path="/signup" element={<Signup />} />
                     <Route path="/catalog" element={<CatalogPage />} />
                     <Route path="/catalog/:courseSlug" element={<CoursePage />} />
-                    <Route path="/about" element={<InfoPage title="About Lurxena" />} />
-                    <Route path="/contact" element={<InfoPage title="Contact us" />} />
+                    <Route path="/about" element={<About />} />
+                    <Route path="/contact" element={<ContactPage />} />
                     <Route path="/profile" element={<RestrictRouting><Profile /></RestrictRouting>} />
                     <Route path="/forget-password" element={<ForgetPassword />} />
                     <Route path="/reset-password/:token" element={<ResetPassword />} />

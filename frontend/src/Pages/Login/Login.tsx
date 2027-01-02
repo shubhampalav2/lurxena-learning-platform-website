@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import VerifyEmail from "../Components/VerifyEmail/VerifyEmail";
-import { loginAPI } from "../Services/AuthService";
+import VerifyEmail from "../../Components/VerifyEmail/VerifyEmail";
+import { loginAPI } from "../../Services/AuthService";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import RegexStore from "../utils/Regex";
-import ButtonLoader from "../Components/ButtonLoader/ButtonLoader";
+import RegexStore from "../../utils/Regex";
+import ButtonLoader from "../../Components/ButtonLoader/ButtonLoader";
+import "./Login.css";
 
 function Auth() {
 

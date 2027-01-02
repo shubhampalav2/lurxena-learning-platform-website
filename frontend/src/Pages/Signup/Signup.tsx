@@ -1,13 +1,14 @@
 import { useState } from 'react'
-import signupImage from '../assets/signupImg.png'
-import VerifyEmail from '../Components/VerifyEmail/VerifyEmail'
+import signupImage from '../../assets/signupImg.png'
+import VerifyEmail from '../../Components/VerifyEmail/VerifyEmail'
 import { useForm } from "react-hook-form";
-import { sendOTP } from '../Services/AuthService';
+import { sendOTP } from '../../Services/AuthService';
 import { toast } from 'react-toastify';
-import ButtonLoader from '../Components/ButtonLoader/ButtonLoader';
+import ButtonLoader from '../../Components/ButtonLoader/ButtonLoader';
 import { z } from "zod";
 import { zodResolver } from '@hookform/resolvers/zod';
-import RegexStore from '../utils/Regex';
+import RegexStore from '../../utils/Regex';
+import "./Signup.css";
 
 type Role = 'Student' | 'Instructor'
 

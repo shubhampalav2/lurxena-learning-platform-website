@@ -1,0 +1,11 @@
+.about-intro { position: relative; isolation: isolate; padding: 54px max(24px, calc((100% - 1080px)/2)) 44px; text-align: center; background: linear-gradient(#171f2d 0 58%, #000814 58%); }
+.about-intro-copy { max-width: 640px; margin: 0 auto 30px; }
+.about-eyebrow { margin: 0 0 26px; color: #aeb4c0; font-size: 12px; }
+.about-intro h1 { margin: 0; font-size: clamp(27px, 3.2vw, 38px); line-height: 1.18; letter-spacing: -.8px; }
+.about-intro h1 span, .about-cyan { color: #00d5f5; }
+.about-intro-description { max-width: 600px; margin: 14px auto 0; color: #9ca4b3; font-size: 14px; line-height: 1.65; }
+.about-intro-images { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1080px; margin: 42px auto 48px; }
+.about-intro-images img { width: 100%; height: clamp(150px, 22vw, 260px); object-fit: cover; }
+.about-intro blockquote { max-width: 1050px; margin: 0 auto; color: #b4b8c4; font-size: clamp(20px, 2.6vw, 30px); font-weight: 650; line-height: 1.48; }
+.about-orange { color: #ff7a00; }.about-gold { color: #ffae00; }
+@media (max-width: 650px) { .about-intro { padding: 38px 20px 34px; background: linear-gradient(#171f2d 0 45%, #000814 45%); }.about-eyebrow { margin-bottom: 18px; }.about-intro-images { grid-template-columns: 1fr 1fr; gap: 10px; margin: 28px auto 32px; }.about-intro-images img { height: 38vw; max-height: 210px; }.about-intro-images img:last-child { display: none; } }

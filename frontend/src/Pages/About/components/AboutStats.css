@@ -1,0 +1,3 @@
+.about-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 48px max(24px, calc((100% - 1060px)/2)); background: #171f2d; text-align: center; }
+.about-stats div { display: grid; gap: 10px; }.about-stats strong { color: #e8eaf3; font-size: 25px; }.about-stats span { color: #737d8d; font-size: 13px; }
+@media (max-width: 560px) { .about-stats { grid-template-columns: 1fr 1fr; gap: 28px 14px; padding: 36px 20px; } }
