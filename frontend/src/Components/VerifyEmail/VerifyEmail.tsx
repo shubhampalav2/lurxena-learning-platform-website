@@ -27,6 +27,10 @@ function VerifyEmail({ onBack, authType, formData }: VerifyEmailProps) {
     });
 
     useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [])
+
+    useEffect(() => {
         if (resendTimer > 0) {
             const interval = setInterval(() => {
                 setResendTimer((count) => count - 1);

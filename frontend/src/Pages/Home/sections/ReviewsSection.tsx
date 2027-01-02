@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import Slider, { type Settings } from "react-slick";
 import ReactStars from "react-stars";
 
@@ -12,24 +13,33 @@ const reviews = [
     { name: "Jenny Wilson", role: "The lessons are clear, practical, and easy to follow at my own pace.", rating: 3, avatar: "JW" },
 ];
 
-const settings: Settings = {
-    dots: false,
-    arrows: false,
-    infinite: true,
-    autoplay: true,
-    autoplaySpeed: 4200,
-    speed: 500,
-    slidesToShow: 4,
-    slidesToScroll: 1,
-    pauseOnHover: true,
-    responsive: [
-        { breakpoint: 1100, settings: { slidesToShow: 3 } },
-        { breakpoint: 780, settings: { slidesToShow: 2 } },
-        { breakpoint: 540, settings: { slidesToShow: 1, arrows: false } },
-    ],
-};
+function getSlidesToShow() {
+    if (window.innerWidth <= 700) return 1;
+    if (window.innerWidth <= 1100) return 2;
+    return 4;
+}
 
 function ReviewsSection() {
+    const [slidesToShow, setSlidesToShow] = useState(getSlidesToShow);
+
+    useEffect(() => {
+        const updateSlidesToShow = () => setSlidesToShow(getSlidesToShow());
+        window.addEventListener("resize", updateSlidesToShow);
+        return () => window.removeEventListener("resize", updateSlidesToShow);
+    }, []);
+
+    const settings: Settings = {
+        dots: false,
+        arrows: false,
+        infinite: true,
+        autoplay: true,
+        autoplaySpeed: 4200,
+        speed: 500,
+        slidesToShow,
+        slidesToScroll: 1,
+        pauseOnHover: true,
+    };
+
     return (
         <section className="reviews-section home-dark-section">
             <div className="home-container">
