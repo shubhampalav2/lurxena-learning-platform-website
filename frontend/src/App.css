@@ -36,8 +36,8 @@
 
 .topbar {
     height: 72px;
-    background: #161d2d;
-    border-bottom: 1px solid rgba(255, 255, 255, .045);
+    background: #000814;
+    border-bottom: 1px solid #2C333F;
     display: flex;
     align-items: center;
     padding: 0 clamp(24px, 8.25vw, 128px);
