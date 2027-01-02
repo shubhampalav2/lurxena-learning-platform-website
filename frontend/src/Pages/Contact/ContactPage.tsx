@@ -1,7 +1,7 @@
 import "./ContactPage.css";
 
 const contactDetails = [
-    { label: "Email us", value: "shivam@lurxena.com", href: "mailto:hello@lurxena.com" },
+    { label: "Email us", value: "shivam@lurxena.com", href: "mailto:shivam@lurxena.com" },
     { label: "Call us", value: "+91 22 4896 7210", href: "tel:+912248967210" },
     { label: "Visit us", value: "Bandra Kurla Complex, Mumbai, Maharashtra 400051" }
 ];
