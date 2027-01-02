@@ -166,7 +166,10 @@ async function signUpHandler(req, res) {
             success: true,
             message: "User successfully registered to the lurxena website",
             authToken: token,
-            user
+            user: {
+                ...user.toObject(),
+                additionalDetails: profile.toObject()
+            }
         });
     }
     catch (err) {
@@ -329,7 +332,7 @@ async function verifyOtpHandler(req, res) {
 
         //After OTP match generate the jwt token
 
-        const user = await User.findOne({ email });
+        const user = await User.findOne({ email }).populate("additionalDetails");
         if (!user) {
             return res.status(401).json({
                 success: false,
@@ -359,6 +362,7 @@ async function verifyOtpHandler(req, res) {
         });
     }
     catch (err) {
+        console.log("Error is ", err);
         return res.status(500).json({
             success: false,
             message: "Something Went Wrong"
