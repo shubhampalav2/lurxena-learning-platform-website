@@ -13,7 +13,10 @@ import "./Signup.css";
 type Role = 'Student' | 'Instructor'
 
 const Signup = () => {
-    const [role, setRole] = useState<Role>('Student')
+    const searchParams = new URLSearchParams(location.search);
+    const userRole: Role = searchParams.get('userRole') as Role || "Student";
+    console.log("User Role is ", userRole);
+    const [role, setRole] = useState<Role>(userRole)
     const [showPassword, setShowPassword] = useState(false)
     const [showConfirmPassword, setShowConfirmPassword] = useState(false)
     const [showEmailVerify, setShowEmailVerify] = useState<boolean>(false);

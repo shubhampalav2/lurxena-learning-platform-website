@@ -90,6 +90,7 @@
     font-weight: 600;
     text-decoration: none;
     transition: transform .18s ease, background .18s ease;
+    cursor: pointer;
 }
 
 .home-button:hover {

@@ -3,6 +3,7 @@ import { resendOTP, signUP, verifyOTP } from '../../Services/AuthService';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 import ButtonLoader from '../ButtonLoader/ButtonLoader';
+import { setUserDetails } from '../../utils/Storage';
 import './VerifyEmail.css'
 
 type VerifyEmailProps = {
@@ -79,7 +80,7 @@ function VerifyEmail({ onBack, authType, formData }: VerifyEmailProps) {
             const res = await verifyOTP(payload);
             toast.success(res.message);
             localStorage.setItem("authToken", res.authToken);
-            localStorage.setItem("userDetails", JSON.stringify(res.user));
+            setUserDetails(res.user);
             navigate("/profile");
         }
         catch (err: any) {
@@ -103,7 +104,7 @@ function VerifyEmail({ onBack, authType, formData }: VerifyEmailProps) {
             const res = await signUP(payload);
             toast.success(res.message);
             localStorage.setItem("authToken", res.authToken);
-            localStorage.setItem("userDetails", JSON.stringify(res.user));
+            setUserDetails(res.user);
             navigate("/profile");
         }
         catch (err: any) {
