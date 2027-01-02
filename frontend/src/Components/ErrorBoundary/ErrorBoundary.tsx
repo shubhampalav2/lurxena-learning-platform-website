@@ -1,5 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode, useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import "./ErrorBoundary.css";
 
 type ErrorBoundaryProps = { children: ReactNode };
@@ -29,7 +29,7 @@ function ErrorRedirect({ error }: { error: Error }) {
     const navigate = useNavigate();
 
     useEffect(() => {
-        navigate("/error", { replace: true, state: { message: error.message } });
+        navigate("/error", { replace: true, state: { fromApplicationError: true, message: error.message } });
     }, [error, navigate]);
 
     return <ErrorBoundaryPage message={error.message} />;
@@ -37,7 +37,10 @@ function ErrorRedirect({ error }: { error: Error }) {
 
 export function ErrorRoutePage() {
     const location = useLocation();
-    const message = (location.state as { message?: string } | null)?.message;
+    const state = location.state as { fromApplicationError?: boolean; message?: string } | null;
+    if (!state?.fromApplicationError) return <Navigate to="/" replace />;
+
+    const message = state.message;
     return <ErrorBoundaryPage message={message} />;
 }
 
